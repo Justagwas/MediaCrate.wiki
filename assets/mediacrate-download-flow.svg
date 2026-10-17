@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="690" viewBox="0 0 1500 690" role="img" aria-labelledby="title desc">
+  <title id="title">MediaCrate download workflow</title>
+  <desc id="desc">A diagram showing how MediaCrate validates and analyzes a URL, applies output choices, downloads media, optionally processes it with FFmpeg, saves the result, and records the outcome.</desc>
+  <defs>
+    <filter id="flowGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="mainFlow" x1="1160" y1="300" x2="340" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9b8cff"/>
+      <stop offset="0.48" stop-color="#39bff1"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="mediaBars" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="0.55" stop-color="#39bff1"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <style>
+      .bg{fill:#07111f}.card{fill:#111e31;stroke-width:1.5}.title{font:700 29px 'Segoe UI',Arial,sans-serif;fill:#edf4ff}.subtitle{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#9fb0c8}.step{font:700 12px 'Segoe UI',Arial,sans-serif;fill:#dcecff}.boxTitle{font:700 16px 'Segoe UI',Arial,sans-serif;fill:#edf4ff}.body{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#aebed3}.mono{font:500 12px Consolas,'SFMono-Regular',monospace;fill:#d9e7f7}.footer{font:600 12px 'Segoe UI',Arial,sans-serif;fill:#d6e3f4}.muted{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#91a2ba}.track{fill:none;stroke:#182941;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#b8eaf7;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#flowGlow)}.longFlow{fill:none;stroke:url(#mainFlow);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#flowGlow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1500" height="690" rx="20"/>
+
+  <text id="diagram-title" class="title" x="54" y="53">From a media URL to a finished file</text>
+  <text class="subtitle" x="54" y="80">MediaCrate coordinates source analysis, stream selection, transfer, optional processing, and local output</text>
+
+  <!-- Connector tracks are drawn behind the cards. -->
+  <path class="track" d="M389 217 H405"/><path class="flow" d="M389 217 H405"/>
+  <path class="track" d="M742 217 H758"/><path class="flow" d="M742 217 H758"/>
+  <path class="track" d="M1095 217 H1111"/><path class="flow" d="M1095 217 H1111"/>
+  <path class="track" d="M1398 315 V334 Q1398 350 1382 350 H118 Q102 350 102 366 V380"/><path class="longFlow" d="M1398 315 V334 Q1398 350 1382 350 H118 Q102 350 102 366 V380"/>
+  <path class="track" d="M389 476 H405"/><path class="flow" d="M389 476 H405"/>
+  <path class="track" d="M742 476 H758"/><path class="flow" d="M742 476 H758"/>
+  <path class="track" d="M1095 476 H1111"/><path class="flow" d="M1095 476 H1111"/>
+
+  <!-- Top row -->
+  <g>
+    <rect class="card" x="49" y="121" width="340" height="194" rx="15" stroke="#26aee8"/>
+    <circle cx="83" cy="154" r="17" fill="#174967"/><text class="step" x="79" y="159">1</text>
+    <text class="boxTitle" x="110" y="160">Accept input</text>
+    <text class="body" x="71" y="201">Single-URL or managed queue</text>
+    <text class="mono" x="71" y="226">one address per request</text>
+    <rect x="72" y="255" width="244" height="25" rx="6" fill="#0a1626" stroke="#29405d"/>
+    <circle cx="90" cy="267.5" r="4" fill="#39bff1"/>
+    <path d="M104 267.5 H292" stroke="#47627e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect class="card" x="405" y="121" width="337" height="194" rx="15" stroke="#2dbfc2"/>
+    <circle cx="439" cy="154" r="17" fill="#17535a"/><text class="step" x="435" y="159">2</text>
+    <text class="boxTitle" x="466" y="160">Validate and normalize</text>
+    <text class="body" x="427" y="201">HTTP address · queue comparison</text>
+    <text class="mono" x="427" y="226">canonical URL signature</text>
+    <path d="M451 266 l15 15 30-34" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M518 257 H688 M518 272 H656" stroke="#2f5366" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect class="card" x="758" y="121" width="337" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="792" cy="154" r="17" fill="#393769"/><text class="step" x="788" y="159">3</text>
+    <text class="boxTitle" x="819" y="160">Analyze source</text>
+    <text class="body" x="780" y="201">yt-dlp metadata preview</text>
+    <text class="mono" x="780" y="226">title · formats · duration · size</text>
+    <rect x="781" y="247" width="74" height="45" rx="5" fill="#0a1626" stroke="#304867"/>
+    <path d="M789 283 l17-17 13 11 12-20 16 26" fill="none" stroke="#9b8cff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M876 254 H1048 M876 269 H1018 M876 284 H1034" stroke="#3c4a76" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect class="card" x="1111" y="121" width="340" height="194" rx="15" stroke="#d8a916"/>
+    <circle cx="1145" cy="154" r="17" fill="#5a4b20"/><text class="step" x="1141" y="159">4</text>
+    <text class="boxTitle" x="1172" y="160">Select output</text>
+    <text class="body" x="1133" y="201">Format · video height limit</text>
+    <text class="mono" x="1133" y="226">stream selection policy</text>
+    <rect x="1134" y="250" width="127" height="34" rx="7" fill="#0a1626" stroke="#5d512c"/>
+    <text class="mono" x="1150" y="272">VIDEO</text><path d="M1234 263 l7 7 7-7" fill="none" stroke="#e3b51d" stroke-width="2"/>
+    <rect x="1273" y="250" width="145" height="34" rx="7" fill="#0a1626" stroke="#5d512c"/>
+    <text class="mono" x="1288" y="272">BEST QUALITY</text>
+  </g>
+
+  <!-- Bottom row -->
+  <g>
+    <rect class="card" x="49" y="380" width="340" height="194" rx="15" stroke="#2dbfc2"/>
+    <circle cx="83" cy="413" r="17" fill="#17535a"/><text class="step" x="79" y="418">5</text>
+    <text class="boxTitle" x="110" y="419">Retrieve media</text>
+    <text class="body" x="71" y="460">yt-dlp transfer and progress</text>
+    <text class="mono" x="71" y="485">pause · resume · retry · stop</text>
+    <rect x="72" y="516" width="266" height="12" rx="6" fill="#0a1626"/>
+    <rect x="72" y="516" width="184" height="12" rx="6" fill="url(#mediaBars)"/>
+  </g>
+  <g>
+    <rect class="card" x="405" y="380" width="337" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="439" cy="413" r="17" fill="#393769"/><text class="step" x="435" y="418">6</text>
+    <text class="boxTitle" x="466" y="419">Process if required</text>
+    <text class="body" x="427" y="460">FFmpeg merge or conversion</text>
+    <text class="mono" x="427" y="485">streams → requested container</text>
+    <rect x="429" y="513" width="74" height="14" rx="4" fill="#36b9bd"/><rect x="518" y="513" width="74" height="14" rx="4" fill="#7a6fc8"/>
+    <path d="M604 520 H646" stroke="#b8eaf7" stroke-width="3" stroke-linecap="round"/>
+    <rect x="658" y="505" width="52" height="30" rx="6" fill="#e3b51d" opacity=".9"/>
+  </g>
+  <g>
+    <rect class="card" x="758" y="380" width="337" height="194" rx="15" stroke="#26aee8"/>
+    <circle cx="792" cy="413" r="17" fill="#174967"/><text class="step" x="788" y="418">7</text>
+    <text class="boxTitle" x="819" y="419">Save result</text>
+    <text class="body" x="780" y="460">Folder · template · conflict policy</text>
+    <text class="mono" x="780" y="485">final path and extension</text>
+    <path d="M784 526 H1066" stroke="#29405d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M804 510 h30 l8 9 h58 v28 h-96z" fill="#174967" stroke="#39bff1" stroke-width="2"/>
+    <text class="mono" x="917" y="532">title [quality].ext</text>
+  </g>
+  <g>
+    <rect class="card" x="1111" y="380" width="340" height="194" rx="15" stroke="#8a7be8"/>
+    <circle cx="1145" cy="413" r="17" fill="#393769"/><text class="step" x="1141" y="418">8</text>
+    <text class="boxTitle" x="1172" y="419">Record outcome</text>
+    <text class="body" x="1133" y="460">Local history and queue state</text>
+    <text class="mono" x="1133" y="485">open · retry · restore</text>
+    <circle cx="1150" cy="520" r="5" fill="#2dd4bf"/><path d="M1165 520 H1390" stroke="#39516d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="1150" cy="541" r="5" fill="#9b8cff"/><path d="M1165 541 H1348" stroke="#39516d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <text class="footer" x="54" y="646">Node.js extends extractor compatibility; FFmpeg performs media processing when the selected output requires it.</text>
+  <text class="muted" x="1446" y="646" text-anchor="end">Source availability remains website-specific.</text>
+</svg>
